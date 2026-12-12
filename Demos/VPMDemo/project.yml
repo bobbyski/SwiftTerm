@@ -28,7 +28,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.vectorterminal.VPMDemo
         PRODUCT_NAME: VPMDemo
-        MARKETING_VERSION: "1.0"
+        MARKETING_VERSION: "1.6.5"
         CURRENT_PROJECT_VERSION: "1"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: VTG Page Mode Demo

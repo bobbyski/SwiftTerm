@@ -8,6 +8,10 @@
 //
 #if !os(iOS) && !os(Windows)
 import Foundation
+// Foundation brings the C library in with it on the Mac and on Linux; Android's comes alone.
+#if canImport(Android)
+import Android
+#endif
 import Dispatch
 #if false //canImport(Subprocess)
 import Subprocess

@@ -6,6 +6,10 @@
 //
 
 import Foundation
+// Foundation brings the C library in with it on the Mac and on Linux; Android's comes alone.
+#if canImport(Android)
+import Android
+#endif
 #if !os(iOS) && !os(tvOS) && !os(Windows)
 
 /**

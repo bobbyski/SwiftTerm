@@ -7,6 +7,10 @@
 #if !os(iOS) && !os(Windows)
 import Foundation
 
+// Foundation brings the C library in with it on the Mac and on Linux; Android's comes alone.
+#if canImport(Android)
+import Android
+#endif
 ///
 /// A `HeadlessTerminal` provides a terminal emulator that runs a local process, but the output does not go
 /// anywhere.   You can use this to script applications and screen scrape the output for example, by accessing the

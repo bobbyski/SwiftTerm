@@ -13,6 +13,8 @@ import Glibc
 import Musl
 #elseif os(Windows)
 import WinSDK
+#elseif canImport(Android)
+import Android
 #else
 import Darwin
 #endif
@@ -26,7 +28,9 @@ import CoreGraphics
 import ImageIO
 #endif
 
-#if !os(Windows)
+// Android's C library has no POSIX shared memory, so a Kitty image sent that way is refused
+// there, as on Windows.
+#if !os(Windows) && !os(Android)
 @_silgen_name("shm_open")
 private func swiftShmOpen(_ name: UnsafePointer<CChar>, _ oflag: Int32, _ mode: mode_t) -> Int32
 #endif
@@ -952,7 +956,9 @@ extension Terminal {
     }
     #endif
 
-    #if !os(Windows)
+    #if os(Android)
+    private func readKittySharedMemory(name: String, expectedSize: Int?, offset: Int, size: Int) -> Data? { nil }
+    #elseif !os(Windows)
     private func readKittySharedMemory(name: String, expectedSize: Int?, offset: Int, size: Int) -> Data? {
         guard offset >= 0, size >= 0 else {
             return nil
